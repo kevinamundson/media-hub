@@ -90,6 +90,36 @@
     "source_page": "https://www.redemptionrochester.com/2026-hermeneutics-exegesis-audio/vwhqipnptd6xz3oz1nm6w5nigwnblp"
   },
   {
+    "id": "2026-12-06-word-study-kosmos-the-world-and-the-ruler-of-this-world-in-john",
+    "series": "rst-2026-hermeneutics-exegesis",
+    "title": "Word Study: Kosmos — “The World” and “the Ruler of This World” in John",
+    "number": null,
+    "speaker": "Kevin R. Amundson",
+    "date": "2026-12-06",
+    "audio": "/audio/rst-2026-hermeneutics-exegesis/2026-12-06-word-study-kosmos-the-world-and-the-ruler-of-this-world-in-john.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 10649570,
+    "duration": 1769.6,
+    "original_filename": "20261206-183853-EC5600DF.m4a",
+    "original_url": "",
+    "source_page": ""
+  },
+  {
+    "id": "2026-12-06-ecclesiastes-introduction-and-survey",
+    "series": "rst-2026-hermeneutics-exegesis",
+    "title": "Ecclesiastes: Introduction and Survey",
+    "number": null,
+    "speaker": "Kevin R. Amundson",
+    "date": "2026-12-06",
+    "audio": "/audio/rst-2026-hermeneutics-exegesis/2026-12-06-ecclesiastes-introduction-and-survey.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 20235044,
+    "duration": 3367.2,
+    "original_filename": "20261206-193502-1D48CF85.m4a",
+    "original_url": "",
+    "source_page": ""
+  },
+  {
     "id": "2025-09-14-globus-crusiger-conquest-of-continents",
     "series": "rst-2025-world-history-ad",
     "title": "Globus Crusiger - Conquest of Continents",
@@ -913,6 +943,22 @@
     "original_filename": "20251116.SS.11.mp3",
     "original_url": "https://static1.squarespace.com/static/580edb7db3db2b9be8c19a8d/68ca9a584110675b53660637/692c8b560eaae9054dea5472/1764527009678/20251116.SS.11.mp3",
     "source_page": "https://www.redemptionrochester.com/colossians"
+  },
+  {
+    "id": "2026-12-06-ecclesiastes-introduction-and-survey",
+    "series": "ecclesiastes",
+    "title": "Ecclesiastes: Introduction and Survey",
+    "number": null,
+    "speaker": "Kevin R. Amundson",
+    "date": "2026-12-06",
+    "audio": "/audio/rst-2026-hermeneutics-exegesis/2026-12-06-ecclesiastes-introduction-and-survey.mp3",
+    "mime": "audio/mpeg",
+    "bytes": 20235044,
+    "duration": 3367.2,
+    "original_filename": "20261206-193502-1D48CF85.m4a",
+    "original_url": "",
+    "source_page": "",
+    "mirror_of": "2026-12-06-ecclesiastes-introduction-and-survey"
   },
   {
     "id": "2025-04-27-how-to-watch-a-movie",

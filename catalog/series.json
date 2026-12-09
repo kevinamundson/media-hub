@@ -90,6 +90,15 @@
     "cover_original": "https://images.squarespace-cdn.com/content/v1/580edb7db3db2b9be8c19a8d/1672532738234-J95S5RM7UOAKHMQBT7LA/2022+Christian+History+audio.png"
   },
   {
+    "id": "ecclesiastes",
+    "title": "Ecclesiastes",
+    "subtitle": "Lectures · 2026",
+    "description": "Lectures by Kevin R. Amundson on the book of Ecclesiastes: its authorship, structure, and interpretation, read as the words of a repentant Solomon whose conclusion is “fear God and keep his commandments.”",
+    "category": "Christianity",
+    "source": "",
+    "cover": "/covers/ecclesiastes.jpg"
+  },
+  {
     "id": "pentateuch",
     "title": "Pentateuch",
     "subtitle": "Adult Sunday School · 2024–2025",

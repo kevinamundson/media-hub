@@ -48,6 +48,9 @@ series = json.load(open(os.path.join(ROOT, 'catalog', 'series.json')))
 episodes = json.load(open(os.path.join(ROOT, 'catalog', 'episodes.json')))
 videos = json.load(open(os.path.join(ROOT, 'catalog', 'video.json')))
 S = {s['id']: s for s in series}
+# An episode listed in a second series ("mirror_of": <primary id>) gets its own page there but is counted once
+# site-wide and appears once in all.xml (its guid is the shared /audio/ URL).
+primary = [e for e in episodes if not e.get('mirror_of')]
 for s in series:
     s['eps'] = [e for e in episodes if e['series'] == s['id']]
     s['url'] = f"/series/{s['id']}/"
@@ -122,12 +125,12 @@ def video_card(v):
             f'<div class="kicker">{e_(v["collection"])}</div><h3>{e_(v["title"])}</h3><div class="m">{len(v["videos"])} video{"s" if len(v["videos"]) != 1 else ""} on YouTube{f" · {len(v['links'])} audio" if v.get("links") else ""}</div></div></a>')
 
 def build_pages():
-    total = sum(e['duration'] for e in episodes)
-    latest = sorted(episodes, key=lambda e: e['date'], reverse=True)[:8]
+    total = sum(e['duration'] for e in primary)
+    latest = sorted(primary, key=lambda e: e['date'], reverse=True)[:8]
     body = f'''<section class="hero wrap home"><div><div class="bar"></div><div class="kicker">Media Producer · Writer · Historian · Elder</div>
 <h1>Lectures, recordings &amp; video</h1><p>Every lecture and recording by Kevin R. Amundson in one place: theology and history courses from the Redemption School of Theology, talks, and the ExploreHistory.Live video series. Listen here, or subscribe in any podcast app.</p>
 <div class="actions" data-pagefind-ignore><a class="btn" href="/series/">Browse audio</a><a class="btn ghost" href="/video/">Watch video</a><a class="btn ghost" href="/feeds/">Subscribe</a></div>
-<p class="dim" style="font-size:.9rem;margin-top:16px">{len(episodes)} audio recordings · {len(series)} series · {int(total//3600)} hours · {sum(len(v["videos"]) for v in videos)} videos</p></div>
+<p class="dim" style="font-size:.9rem;margin-top:16px">{len(primary)} audio recordings · {len(series)} series · {int(total//3600)} hours · {sum(len(v["videos"]) for v in videos)} videos</p></div>
 <a class="podcast-art" href="/feeds/" title="Subscribe to {e_(PODCAST)}"><img src="/covers/kingdom-of-our-lord-1500.jpg" width="260" height="260" alt="{e_(PODCAST)} podcast"><span>Subscribe to the podcast</span></a></section>
 <section class="wrap"><h2>Latest recordings</h2><ol class="eps" data-list id="latest">{"".join(ep_li(e, True) for e in latest)}</ol>
 <h2>Audio series</h2><div class="grid">{"".join(series_card(s) for s in series)}</div>
@@ -135,7 +138,7 @@ def build_pages():
     page('/', SITE, body, SITE_DESCRIPTION, active='home')
 
     rst = [s for s in series if s['id'].startswith('rst-')]; other = [s for s in series if not s['id'].startswith('rst-')]
-    body = f'''<section class="hero wrap"><div class="bar"></div><h1>Audio</h1><p>{len(episodes)} recordings across {len(series)} series.</p>
+    body = f'''<section class="hero wrap"><div class="bar"></div><h1>Audio</h1><p>{len(primary)} recordings across {len(series)} series.</p>
 <h2>Redemption School of Theology</h2><div class="grid">{"".join(series_card(s) for s in rst)}</div>
 <h2>Sunday school, talks &amp; conferences</h2><div class="grid">{"".join(series_card(s) for s in other)}</div></section>'''
     page('/series/', 'Audio series', body, 'All audio lecture series by Kevin R. Amundson.', active='audio')
@@ -146,7 +149,7 @@ def build_pages():
 <p class="dim">{len(s["eps"])} recording{"s" if len(s["eps"]) != 1 else ""} · {human(s["seconds"])} · Kevin R. Amundson</p>
 <div class="actions" data-pagefind-ignore><button class="btn" data-playall="#eps">{PLAY[:4]} style="width:16px;height:16px"{PLAY[4:]} Play all</button><a class="btn ghost" href="{s["feed"]}">RSS feed</a><button class="btn ghost copy-feed" data-copy="{BASE}{s["feed"]}">Copy</button></div></div></section>
 <ol class="eps" data-list id="eps">{"".join(ep_li(e) for e in s["eps"])}</ol>
-<p class="dim" style="font-size:.85rem">Originally published at <a href="{e_(s["source"])}">{e_(s["source"].split("//")[1])}</a>.</p></div>'''
+{f'<p class="dim" style="font-size:.85rem">Originally published at <a href="{e_(s["source"])}">{e_(s["source"].split("//")[1])}</a>.</p>' if s["source"] else ""}</div>'''
         page(s['url'], s['title'], body, s['description'], image=s['cover'], active='audio')
         for e in s['eps']:
             body = f'''<div class="wrap ep-page" data-pagefind-body><section class="series-head"><img src="{s["cover"]}" alt="" width="700" height="700">
@@ -228,7 +231,7 @@ def build_feeds():
         kind = 'serial' if s['id'].startswith('rst-') or s['id'] == 'pentateuch' else 'episodic'
         feed(s['feed'], f"{PODCAST}: {s['title']}", s['description'] + ' Lectures by Kevin R. Amundson.', s['eps'], s['cover'], s['url'], s['category'], kind)
     feed('/feeds/all.xml', PODCAST, SHOW_DESCRIPTION,
-         sorted(episodes, key=lambda e: e['date']), '/covers/kingdom-of-our-lord-1500.jpg', '/', 'Christianity', cdata=True)
+         sorted(primary, key=lambda e: e['date']), '/covers/kingdom-of-our-lord-1500.jpg', '/', 'Christianity', cdata=True)
     # Identical copy at /feeds/all.rss (only atom:link self differs) for directories that prefer .rss
     src = open(os.path.join(DIST, 'feeds/all.xml')).read()
     selfx = f'<atom:link href="{BASE}/feeds/all.xml" rel="self"'
@@ -258,7 +261,7 @@ if __name__ == '__main__':
     shutil.rmtree(DIST, ignore_errors=True); shutil.copytree(os.path.join(ROOT, 'static'), DIST)
     build_pages(); build_feeds(); build_misc()
     if media:
-        for e in episodes:
+        for e in primary:
             src = os.path.join(media, e['audio'].lstrip('/')); dst = os.path.join(DIST, e['audio'].lstrip('/'))
             os.makedirs(os.path.dirname(dst), exist_ok=True); os.link(src, dst) if os.stat(src).st_dev == os.stat(os.path.dirname(dst)).st_dev else shutil.copy2(src, dst)
     print(f'built {len(series)} series, {len(episodes)} episodes, {len(videos)} video series -> {DIST}')
